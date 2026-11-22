@@ -75,8 +75,7 @@
             android:layout_marginBottom="25dp"/>
 
         <Button
-            android:id="@+id/btncreer"
-            android:layout_width="match_parent"
+            android:id="@+id/btnRegister"            android:layout_width="match_parent"
             android:layout_height="55dp"
             android:text="Créer mon compte"
             android:textColor="#FFFFFF"

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "144338771138",
+    "project_id": "baladi-a7dcb",
+    "storage_bucket": "baladi-a7dcb.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:144338771138:android:120f7f015f5946176b2f5b",
+        "android_client_info": {
+          "package_name": "com.example.baladi"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC-6MgyXPHsGQCSZ7nvtFk5G1T4_IKZQ-s"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

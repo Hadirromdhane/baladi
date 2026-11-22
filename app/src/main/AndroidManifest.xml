@@ -13,6 +13,15 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Baladi"
         android:usesCleartextTraffic="true">
+        <activity
+            android:name=".RegisterActivity"
+            android:exported="false" />
+        <activity
+            android:name=".LoginActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ListeActivity"
+            android:exported="false" />
 
         <activity
             android:name=".MainActivity"
