@@ -22,7 +22,7 @@ android:padding="25dp">
     android:text="Bienvenue sur Baladi"
     android:textSize="26sp"
     android:textStyle="bold"
-    android:textColor="#ED1717"
+    android:textColor="#A83232"
     android:layout_marginTop="10dp" />
 
 <!-- Email -->
@@ -71,7 +71,7 @@ android:padding="25dp">
     android:textSize="16sp"
     android:textStyle="bold"
     android:textColor="#FFFFFF"
-    android:backgroundTint="#ED1717" />
+    android:backgroundTint="#A83232" />
 
     <Button
         android:id="@+id/btnRegister"
@@ -79,7 +79,7 @@ android:padding="25dp">
         android:layout_height="wrap_content"
         android:text="Vous n'avez pas de compte ? S'inscrire"
         android:textSize="14sp"
-        android:textColor="#ED1717"
+        android:textColor="#A83232"
         android:backgroundTint="#FFFFFFFF"
         android:layout_marginTop="25dp" />
 </LinearLayout>

@@ -5,7 +5,7 @@
     android:layout_height="match_parent"
     android:orientation="vertical"
     android:padding="20dp"
-    android:background="#FFFFFF">
+    android:background="#F2F2F2">
 
     <TextView
         android:layout_width="match_parent"
@@ -13,16 +13,16 @@
         android:text="Signaler un problème"
         android:textSize="24sp"
         android:textStyle="bold"
-        android:textColor="#263238"
+        android:textColor="#A83232"
         android:gravity="center"
-        android:background="#CFD7D7"
+        android:background="#F2F2F2"
         android:layout_marginBottom="20dp"/>
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Gouernerat"
         android:textSize="16sp"
-        android:textColor="#263238" />
+        android:textColor="#A83232" />
 
     <Spinner
         android:id="@+id/spGouvernorat"
@@ -36,7 +36,7 @@
         android:layout_height="wrap_content"
         android:text="Type de problème"
         android:textSize="16sp"
-        android:textColor="#263238" />
+        android:textColor="#A83232" />
 
     <Spinner
         android:id="@+id/spType"
@@ -50,7 +50,7 @@
         android:layout_height="wrap_content"
         android:text="Rue"
         android:textSize="16sp"
-        android:textColor="#263238"
+        android:textColor="#A83232"
         android:layout_marginTop="15dp"
         />
 
@@ -67,7 +67,7 @@
         android:layout_height="wrap_content"
         android:text="Description"
         android:textSize="16sp"
-        android:textColor="#263238"
+        android:textColor="#A83232"
         android:layout_marginBottom="15dp" />
 
     <EditText
@@ -84,6 +84,6 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="Envoyer le signalement"
-        android:backgroundTint="#ED1717" />
+        android:backgroundTint="#A83232" />
 
 </LinearLayout>

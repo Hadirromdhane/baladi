@@ -1,3 +1,4 @@
+
 package com.example.baladi
 
 import android.content.Intent
@@ -6,67 +7,93 @@ import android.widget.Button
 import android.widget.EditText
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import com.google.firebase.firestore.FirebaseFirestore
 
-    class LoginActivity : AppCompatActivity() {
+class LoginActivity : AppCompatActivity() {
 
-        override fun onCreate(savedInstanceState: Bundle?) {
-            super.onCreate(savedInstanceState)
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
 
-            setContentView(R.layout.activity_login)
-            // Récupérer les éléments XML
+        setContentView(R.layout.activity_login)
 
-            val btnRegister = findViewById<Button>(R.id.btnRegister)
-            val edtEmail = findViewById<EditText>(R.id.edtEmail)
-            val edtPassword = findViewById<EditText>(R.id.edtPassword)
-            val btnLogin = findViewById<Button>(R.id.btnLogin)
+        val btnRegister = findViewById<Button>(R.id.btnRegister)
+        val edtEmail = findViewById<EditText>(R.id.edtEmail)
+        val edtPassword = findViewById<EditText>(R.id.edtPassword)
+        val btnLogin = findViewById<Button>(R.id.btnLogin)
 
-            // Cliquer sur S'inscrire
-            btnRegister.setOnClickListener {
-                val intent = Intent(this, RegisterActivity::class.java)
-                startActivity(intent)
-            }
+        val db = FirebaseFirestore.getInstance()
 
-            // Cliquer sur Se connecter
+        btnRegister.setOnClickListener {
 
+            val intent = Intent(
+                this,
+                RegisterActivity::class.java
+            )
 
-            btnLogin.setOnClickListener {
+            startActivity(intent)
+        }
 
-                val email = edtEmail.text.toString().trim()
-                val password = edtPassword.text.toString()
+        btnLogin.setOnClickListener {
 
-                // Vérifier si les champs sont vides
-                if (email.isEmpty() || password.isEmpty()) {
+            val email = edtEmail.text.toString().trim()
+            val password = edtPassword.text.toString()
 
-                    Toast.makeText(
-                        this,
-                        "Veuillez remplir tous les champs",
-                        Toast.LENGTH_SHORT
-                    ).show()
+            if (email.isEmpty() || password.isEmpty()) {
 
-                }
+                Toast.makeText(
+                    this,
+                    "Veuillez remplir tous les champs",
+                    Toast.LENGTH_SHORT
+                ).show()
 
-                // Vérifier les informations du compte
-                else if (email == UserData.email &&
-                    password == UserData.password) {
+            } else {
 
-                    Toast.makeText(
-                        this,
-                        "Connexion réussie",
-                        Toast.LENGTH_SHORT
-                    ).show()
+                db.collection("users")
+                    .whereEqualTo("email", email)
+                    .whereEqualTo("password", password)
+                    .get()
+                    .addOnSuccessListener { documents ->
 
-                    val intent = Intent(this, ListeActivity ::class.java)
-                    startActivity(intent)
-                    finish()
+                        if (!documents.isEmpty) {
 
-                } else {
+                            val document = documents.documents[0]
 
-                    Toast.makeText(
-                        this,
-                        "Email ou mot de passe incorrect",
-                        Toast.LENGTH_SHORT
-                    ).show()
-                }
+                            val adresse = document.getString("adresse") ?: ""
+
+                            Toast.makeText(
+                                this,
+                                "Connexion réussie",
+                                Toast.LENGTH_SHORT
+                            ).show()
+
+                            val intent = Intent(
+                                this,
+                                ListeActivity::class.java
+                            )
+
+                            intent.putExtra("adresse", adresse)
+
+                            startActivity(intent)
+                            finish()
+
+                        } else {
+
+                            Toast.makeText(
+                                this,
+                                "Email ou mot de passe incorrect",
+                                Toast.LENGTH_SHORT
+                            ).show()
+                        }
+                    }
+                    .addOnFailureListener {
+
+                        Toast.makeText(
+                            this,
+                            "Erreur de connexion à Firebase",
+                            Toast.LENGTH_SHORT
+                        ).show()
+                    }
             }
         }
     }
+}

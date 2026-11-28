@@ -10,16 +10,13 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical">
-
-
-
         <!-- Informations -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:padding="14dp"
-            android:background="#CFD7D7">
+            android:background="#F2F2F2">
 
 
             <TextView
@@ -38,7 +35,7 @@
                 android:layout_height="wrap_content"
                 android:text="15/11/2026"
                 android:textSize="13sp"
-                android:textColor="#777777"
+                android:textColor="#D9D9D9"
                 android:layout_marginTop="8dp"/>
 
             <TextView
@@ -58,6 +55,20 @@
                 android:textSize="14sp"
                 android:textColor="#555555"
                 android:layout_marginTop="8dp"/>
+            <!-- Statut -->
+            <TextView
+                android:id="@+id/txtStatut"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="En attente"
+                android:textSize="14sp"
+                android:textColor="#A84300"
+                android:background="@drawable/bg_statut_attente"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:paddingTop="5dp"
+                android:paddingBottom="5dp"
+                android:layout_marginTop="12dp"/>
 
         </LinearLayout>
 

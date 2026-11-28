@@ -3,7 +3,7 @@
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#FFFFFF">
+    android:background="#F2F2F2">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -24,7 +24,7 @@
             android:text="Créer un compte"
             android:textSize="26sp"
             android:textStyle="bold"
-            android:textColor="#009688"
+            android:textColor="#A83232"
             android:layout_marginTop="15dp"
             android:layout_marginBottom="25dp"/>
 
@@ -78,9 +78,9 @@
             android:id="@+id/btnRegister"            android:layout_width="match_parent"
             android:layout_height="55dp"
             android:text="Créer mon compte"
-            android:textColor="#FFFFFF"
+            android:textColor="#F2F2F2"
             android:textStyle="bold"
-            android:backgroundTint="#009688"/>
+            android:backgroundTint="#A83232"/>
 
     </LinearLayout>
 

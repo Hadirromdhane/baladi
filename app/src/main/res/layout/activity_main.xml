@@ -3,7 +3,7 @@
     android:id="@+id/Screen"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#009688"
+    android:background="#F2F2F2"
     android:clickable="true"
     android:focusable="true"
     android:gravity="center"
@@ -22,7 +22,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="15dp"
         android:text="B a l a d i"
-        android:textColor="#FFFFFFFF"
+        android:textColor="#A83232"
         android:textSize="35sp"
         android:textStyle="bold" />
 
@@ -32,7 +32,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="10dp"
         android:text="Ensemble pour une ville meilleure"
-        android:textColor="#0C1010"
+        android:textColor="#121212"
         android:textSize="16sp"
         android:textStyle="bold" />
 
@@ -42,9 +42,10 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="50dp"
-        android:background="#ED1717"
+        android:backgroundTint="#A83232"
         android:text="Touchez pour commencer"
-        android:textColor="#FFFFFFFF"
+        android:textColor="#FFFFFF"
         android:textStyle="bold" />
+
 
 </LinearLayout>

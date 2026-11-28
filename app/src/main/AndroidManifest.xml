@@ -22,6 +22,9 @@
         <activity
             android:name=".ListeActivity"
             android:exported="false" />
+        <activity
+            android:name=".AjouterSignalementActivity"
+            android:exported="false" />
 
         <activity
             android:name=".MainActivity"

@@ -12,37 +12,84 @@ import androidx.appcompat.app.AppCompatActivity
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import com.google.firebase.firestore.FirebaseFirestore
 
 class AjouterSignalementActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.ajouter_signalement_activity)
+        val db = FirebaseFirestore.getInstance()
 
         val spType = findViewById<Spinner>(R.id.spType)
+        val spGouvernorat = findViewById<Spinner>(R.id.spGouvernorat)
         val edtAdresse = findViewById<EditText>(R.id.edtAdresse)
         val edtDescription = findViewById<EditText>(R.id.edtDescription)
         val btnEnvoyer = findViewById<Button>(R.id.btnEnvoyer)
 
-        val types = ArrayList <String>()
-            types.add ("Nid-de-poule")
-            types.add ("Éclairage public")
-            types.add ("Déchets")
-            types.add ("Fuite d'eau")
-            types.add ("Espaces verts")
+        val types = arrayListOf(
 
+        "Trou dans la route",
+        "Poubelle pleine",
+        "Déchets dans la rue",
+        "Fuite d'eau",
+        "Route cassée",
+        "Trottoir cassé",
+        "Arbre tombé",
+        "Feu cassé",
+        "Panneau cassé",
 
-        val adapter = ArrayAdapter(this, android.R.layout.simple_spinner_item, types )
+        )
+
+        val adapter = ArrayAdapter(this, android.R.layout.simple_spinner_item, types)
 
 
         spType.adapter = adapter //pour relier spinner bl adapter
+
+
+        val gouvernorats = arrayListOf(
+            "Tunis",
+            "Ariana",
+            "Ben Arous",
+            "Manouba",
+            "Nabeul",
+            "Zaghouan",
+            "Bizerte",
+            "Béja",
+            "Jendouba",
+            "Le Kef",
+            "Siliana",
+            "Sousse",
+            "Monastir",
+            "Mahdia",
+            "Sfax",
+            "Kairouan",
+            "Kasserine",
+            "Sidi Bouzid",
+            "Gabès",
+            "Médenine",
+            "Tataouine",
+            "Gafsa",
+            "Tozeur",
+            "Kébili"
+        )
+
+        val adapterGouvernorat = ArrayAdapter(
+            this,
+            android.R.layout.simple_spinner_item,
+            gouvernorats
+        )
+        adapterGouvernorat.setDropDownViewResource(
+            android.R.layout.simple_spinner_dropdown_item
+        )
+        spGouvernorat.adapter = adapterGouvernorat
 
         btnEnvoyer.setOnClickListener {
 
             val type = spType.selectedItem.toString()
             val adresse = edtAdresse.text.toString()
             val description = edtDescription.text.toString()
-
+            val gouvernorat = spGouvernorat.selectedItem.toString()
             if (adresse.isEmpty() || description.isEmpty()) {
 
                 Toast.makeText(
@@ -57,16 +104,43 @@ class AjouterSignalementActivity : AppCompatActivity() {
                     "dd/MM/yyyy",
                     Locale.getDefault()
                 ).format(Date())
+                // Créer un HashMap pour Firestore
+                val signalement = hashMapOf(
+                    "type" to type,
+                    "adresse" to adresse,
+                    "description" to description,
+                    "gouvernorat" to gouvernorat,
+                    "date" to date,
+                    "statut" to "En attente",
+                )
+                // Ajouter le signalement dans Firestore
+                db.collection("signalements")
+                    .add(signalement)
+                    .addOnSuccessListener {
 
-                val intent = Intent()
-                intent.putExtra("type", type)
-                intent.putExtra("adresse", adresse)
-                intent.putExtra("description", description)
-                intent.putExtra("date", date)
+                        Toast.makeText(this, "Signalement ajouté avec succès !", Toast.LENGTH_SHORT
+                        ).show()
 
-                setResult(RESULT_OK, intent)
-                finish()
+
+                        val intent = Intent()
+                        intent.putExtra("type", type)
+                        intent.putExtra("adresse", adresse)
+                        intent.putExtra("description", description)
+                        intent.putExtra("date", date)
+                        intent.putExtra("gouvernorat", gouvernorat)
+                        setResult(RESULT_OK, intent)
+                        finish()
+                    }
+                    .addOnFailureListener { exception ->
+
+                        Toast.makeText(
+                            this,
+                            "Erreur : ${exception.message}",
+                            Toast.LENGTH_LONG
+                        ).show()
+                    }
             }
         }
     }
 }
+
