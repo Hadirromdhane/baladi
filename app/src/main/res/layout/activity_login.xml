@@ -5,14 +5,15 @@ android:layout_width="match_parent"
 android:layout_height="match_parent"
 android:orientation="vertical"
 android:gravity="center"
-android:padding="25dp">
+android:padding="25dp"
+    android:background="#F2F2F2">
 
 <!-- Logo -->
 <ImageView
     android:id="@+id/imgLogo"
-    android:layout_width="100dp"
-    android:layout_height="100dp"
-    android:src="@drawable/logo"
+    android:layout_width="250dp"
+    android:layout_height="200dp"
+    android:src="@drawable/im"
     android:layout_gravity="center"/>
 
 <!-- Titre -->
@@ -70,7 +71,7 @@ android:padding="25dp">
     android:text="Se connecter"
     android:textSize="16sp"
     android:textStyle="bold"
-    android:textColor="#FFFFFF"
+    android:textColor="#F2F2F2"
     android:backgroundTint="#A83232" />
 
     <Button
@@ -80,7 +81,7 @@ android:padding="25dp">
         android:text="Vous n'avez pas de compte ? S'inscrire"
         android:textSize="14sp"
         android:textColor="#A83232"
-        android:backgroundTint="#FFFFFFFF"
+        android:backgroundTint="#F2F2F2"
         android:layout_marginTop="25dp" />
 </LinearLayout>
 

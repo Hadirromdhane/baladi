@@ -1,8 +1,9 @@
-
 package com.example.baladi
 
 import android.content.Intent
 import android.os.Bundle
+import android.view.Menu
+import android.view.MenuItem
 import android.widget.Button
 import android.widget.EditText
 import android.widget.Toast
@@ -94,6 +95,29 @@ class LoginActivity : AppCompatActivity() {
                         ).show()
                     }
             }
+        }
+    }
+
+    override fun onCreateOptionsMenu(menu: Menu?): Boolean {
+        super.onCreateOptionsMenu(menu)
+        menuInflater.inflate(R.menu.menu_ressource, menu)
+        return true
+    }
+
+    override fun onOptionsItemSelected(item: MenuItem): Boolean {
+
+        return when (item.itemId) {
+
+            R.id.aboutus -> {
+                Toast.makeText(
+                    this,
+                    " Ensemble pour une ville plus propre et durable",
+                    Toast.LENGTH_LONG
+                ).show()
+                true
+            }
+
+            else -> super.onOptionsItemSelected(item)
         }
     }
 }
