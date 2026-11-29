@@ -77,7 +77,7 @@ class RegisterActivity : AppCompatActivity() {
                                 "prenom" to prenom,
                                 "email" to email,
                                 "telephone" to tel,
-
+                                "password" to password
                             )
 
                             db.collection("users")

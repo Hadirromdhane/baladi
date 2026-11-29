@@ -58,7 +58,6 @@ class LoginActivity : AppCompatActivity() {
                         if (!documents.isEmpty) {
 
                             val document = documents.documents[0]
-
                             val adresse = document.getString("adresse") ?: ""
 
                             Toast.makeText(
@@ -67,11 +66,7 @@ class LoginActivity : AppCompatActivity() {
                                 Toast.LENGTH_SHORT
                             ).show()
 
-                            val intent = Intent(
-                                this,
-                                ListeActivity::class.java
-                            )
-
+                            val intent = Intent(this, ListeActivity::class.java)
                             intent.putExtra("adresse", adresse)
 
                             startActivity(intent)
@@ -86,12 +81,12 @@ class LoginActivity : AppCompatActivity() {
                             ).show()
                         }
                     }
-                    .addOnFailureListener {
+                    .addOnFailureListener { e ->
 
                         Toast.makeText(
                             this,
-                            "Erreur de connexion à Firebase",
-                            Toast.LENGTH_SHORT
+                            "Erreur : ${e.message}",
+                            Toast.LENGTH_LONG
                         ).show()
                     }
             }

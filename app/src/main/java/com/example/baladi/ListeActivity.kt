@@ -35,7 +35,6 @@ class ListeActivity : AppCompatActivity() {
 
         listSignalements.adapter = adapter
 
-        // Bouton Ajouter
         btnAjouter.setOnClickListener {
             val intent = Intent(
                 this,
@@ -44,7 +43,6 @@ class ListeActivity : AppCompatActivity() {
             startActivity(intent)
         }
 
-        // Récupérer les signalements depuis Firebase
         val db = Firebase.firestore
 
         db.collection("signalements")
@@ -83,14 +81,12 @@ class ListeActivity : AppCompatActivity() {
             }
     }
 
-    // Afficher le menu
     override fun onCreateOptionsMenu(menu: Menu?): Boolean {
         super.onCreateOptionsMenu(menu)
         menuInflater.inflate(R.menu.option, menu)
         return true
     }
 
-    // Gérer les choix du menu
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
 
         super.onOptionsItemSelected(item)

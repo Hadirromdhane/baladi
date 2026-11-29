@@ -14,12 +14,12 @@ import java.util.Date
 import java.util.Locale
 import com.google.firebase.firestore.FirebaseFirestore
 
+
 class AjouterSignalementActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.ajouter_signalement_activity)
-        val db = FirebaseFirestore.getInstance()
+        setContentView(R.layout.ajouter_signalement_activity);        val db = FirebaseFirestore.getInstance()
 
         val spType = findViewById<Spinner>(R.id.spType)
         val spGouvernorat = findViewById<Spinner>(R.id.spGouvernorat)
@@ -44,7 +44,7 @@ class AjouterSignalementActivity : AppCompatActivity() {
         val adapter = ArrayAdapter(this, android.R.layout.simple_spinner_item, types)
 
 
-        spType.adapter = adapter //pour relier spinner bl adapter
+        spType.adapter = adapter
 
 
         val gouvernorats = arrayListOf(
@@ -84,14 +84,17 @@ class AjouterSignalementActivity : AppCompatActivity() {
         )
         spGouvernorat.adapter = adapterGouvernorat
 
+
         btnEnvoyer.setOnClickListener {
 
-            val type = spType.selectedItem.toString()
-            val adresse = edtAdresse.text.toString()
-            val description = edtDescription.text.toString()
-            val gouvernorat = spGouvernorat.selectedItem.toString()
-            if (adresse.isEmpty() || description.isEmpty()) {
+            Toast.makeText(this, "Bouton Envoyer cliqué", Toast.LENGTH_SHORT).show()
 
+            val type = spType.selectedItem.toString()
+            val adresse = edtAdresse.text.toString().trim()
+            val description = edtDescription.text.toString().trim()
+            val gouvernorat = spGouvernorat.selectedItem.toString()
+
+            if (adresse.isEmpty() || description.isEmpty()) {
                 Toast.makeText(
                     this,
                     "Veuillez remplir tous les champs",
@@ -104,23 +107,30 @@ class AjouterSignalementActivity : AppCompatActivity() {
                     "dd/MM/yyyy",
                     Locale.getDefault()
                 ).format(Date())
-                // Créer un HashMap pour Firestore
+
                 val signalement = hashMapOf(
                     "type" to type,
                     "adresse" to adresse,
                     "description" to description,
                     "gouvernorat" to gouvernorat,
                     "date" to date,
-                    "statut" to "En attente",
+                    "statut" to "En attente"
                 )
-                // Ajouter le signalement dans Firestore
+
                 db.collection("signalements")
                     .add(signalement)
-                    .addOnSuccessListener {
+                    .addOnSuccessListener { documentReference ->
 
-                        Toast.makeText(this, "Signalement ajouté avec succès !", Toast.LENGTH_SHORT
+                        Toast.makeText(
+                            this,
+                            "Signalement ajouté avec succès !",
+                            Toast.LENGTH_LONG
                         ).show()
 
+                        android.util.Log.d(
+                            "BALADI",
+                            "Document ajouté : ${documentReference.id}"
+                        )
 
                         val intent = Intent()
                         intent.putExtra("type", type)
@@ -128,10 +138,17 @@ class AjouterSignalementActivity : AppCompatActivity() {
                         intent.putExtra("description", description)
                         intent.putExtra("date", date)
                         intent.putExtra("gouvernorat", gouvernorat)
+
                         setResult(RESULT_OK, intent)
                         finish()
                     }
                     .addOnFailureListener { exception ->
+
+                        android.util.Log.e(
+                            "BALADI",
+                            "Erreur Firestore",
+                            exception
+                        )
 
                         Toast.makeText(
                             this,
@@ -142,5 +159,6 @@ class AjouterSignalementActivity : AppCompatActivity() {
             }
         }
     }
-}
+    }
+
 
